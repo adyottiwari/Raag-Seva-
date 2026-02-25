@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>हवेली संगीत — YouTube संदर्भ सूची</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Hind:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8874A;
+    --gold: #D4A44C;
+    --gold-light: #F0C976;
+    --crimson: #8B1A2E;
+    --ivory: #F7F0E6;
+    --ink: #1A1208;
+    --ash: #8C7B6B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: linear-gradient(135deg, #1A1208 0%, #2A1810 100%);
+    color: var(--ivory);
+    font-family: 'Hind', sans-serif;
+    padding: 40px 20px;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,164,76,0.2);
+    border-radius: 12px;
+    padding: 48px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(212,164,76,0.2);
+  }
+
+  .om {
+    font-size: 48px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 42px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--saffron) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--ash);
+    font-style: italic;
+  }
+
+  .follow-tag {
+    font-size: 14px;
+    color: var(--saffron);
+    margin-top: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  .darshan-section {
+    margin-bottom: 48px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(212,164,76,0.15);
+    border-radius: 8px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .darshan-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--gold));
+    border-radius: 8px 8px 0 0;
+  }
+
+  .darshan-header {
+    margin-bottom: 24px;
+  }
+
+  .darshan-title {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .darshan-time {
+    font-size: 14px;
+    color: var(--ash);
+    font-style: italic;
+  }
+
+  .raag-info {
+    background: rgba(232,135,74,0.08);
+    border-left: 3px solid var(--saffron);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .raag-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+
+  .raag-list {
+    font-size: 15px;
+    color: var(--ivory);
+  }
+
+  .video-list {
+    list-style: none;
+  }
+
+  .video-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(212,164,76,0.1);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .video-item:hover {
+    background: rgba(232,135,74,0.08);
+    border-color: rgba(232,135,74,0.3);
+    transform: translateX(4px);
+  }
+
+  .video-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--saffron);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+    word-break: break-all;
+  }
+
+  .video-link:hover {
+    color: var(--gold-light);
+  }
+
+  .video-link::before {
+    content: '▶';
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .special-note {
+    background: rgba(139,26,46,0.15);
+    border-left: 3px solid var(--crimson);
+    padding: 12px 16px;
+    margin-top: 8px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+    color: var(--ivory);
+    font-style: italic;
+  }
+
+  .special-note::before {
+    content: '⚠️ ';
+    margin-right: 6px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(212,164,76,0.2);
+    color: var(--ash);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .blessing {
+    font-size: 24px;
+    color: var(--gold);
+    margin-top: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 28px 20px; }
+    h1 { font-size: 32px; }
+    .darshan-title { font-size: 24px; }
+  }
+
+  @media print {
+    body { background: white; color: black; }
+    .container { border: 1px solid #ccc; }
+    .video-link { color: #2E5C8A; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <header>
+    <div class="om">ॐ</div>
+    <h1>हवेली संगीत</h1>
+    <p class="subtitle">अष्टयाम सेवा के लिए YouTube संदर्भ सूची</p>
+    <p class="follow-tag">@tilakwithspecs</p>
+  </header>
+
+  <!-- MANGALA -->
+  <div class="darshan-section">
+    <div class="darshan-header">
+      <h2 class="darshan-title">१. मंगला दर्शन</h2>
+      <p class="darshan-time">प्रातः ५:०० — ६:०० बजे</p>
+    </div>
+    
+    <div class="raag-info">
+      <p class="raag-label">प्रमुख राग</p>
+      <p class="raag-list">राग भैरव, राग ललित, राग बिभास</p>
+    </div>
+
+    <ul class="video-list">
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=8jt8692FeEU" target="_blank" class="video-link">https://www.youtube.com/watch?v=8jt8692FeEU</a>
+      </li>
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=tatzNMhHvdU" target="_blank" class="video-link">https://www.youtube.com/watch?v=tatzNMhHvdU</a>
+      </li>
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=gnpHPBUT-lg" target="_blank" class="video-link">https://www.youtube.com/watch?v=gnpHPBUT-lg</a>
+      </li>
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=T8TXwxxdjoU" target="_blank" class="video-link">https://www.youtube.com/watch?v=T8TXwxxdjoU</a>
+        <div class="special-note">केवल मंगल भोग के समय या मंगला के पश्चात् भोग अर्पित करते समय — ठाकुर जी को जगाने के बाद</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- SHRINGAR -->
+  <div class="darshan-section">
+    <div class="darshan-header">
+      <h2 class="darshan-title">२. श्रृंगार दर्शन</h2>
+      <p class="darshan-time">प्रातःकाल (मंगला के पश्चात्)</p>
+    </div>
+    
+    <div class="raag-info">
+      <p class="raag-label">प्रमुख राग</p>
+      <p class="raag-list">राग सोरठ, राग धनाश्री, राग हिंडोल, राग मल्हार</p>
+    </div>
+
+    <ul class="video-list">
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=-4X1cNcA-HA" target="_blank" class="video-link">https://www.youtube.com/watch?v=-4X1cNcA-HA</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- GWAL -->
+  <div class="darshan-section">
+    <div class="darshan-header">
+      <h2 class="darshan-title">३. ग्वाल दर्शन</h2>
+      <p class="darshan-time">मध्य प्रातःकाल</p>
+    </div>
+    
+    <div class="raag-info">
+      <p class="raag-label">प्रमुख राग</p>
+      <p class="raag-list">राग धनाश्री, राग गौड़ सारंग, राग वृन्दावनी सारंग, राग गौरी</p>
+    </div>
+
+    <ul class="video-list">
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=GzmcT7-aTcc" target="_blank" class="video-link">https://www.youtube.com/watch?v=GzmcT7-aTcc</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- RAJBHOG -->
+  <div class="darshan-section">
+    <div class="darshan-header">
+      <h2 class="darshan-title">४. राजभोग दर्शन</h2>
+      <p class="darshan-time">मध्याह्न १२:०० बजे</p>
+    </div>
+    
+    <div class="raag-info">
+      <p class="raag-label">प्रमुख राग</p>
+      <p class="raag-list">राग गौड़ सारंग, राग वृन्दावनी सारंग, राग बिलावल, राग हिंडोल वसन्त</p>
+    </div>
+
+    <ul class="video-list">
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=gC2TI4S-8cM" target="_blank" class="video-link">https://www.youtube.com/watch?v=gC2TI4S-8cM</a>
+      </li>
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=09Pv7y-s3QU" target="_blank" class="video-link">https://www.youtube.com/watch?v=09Pv7y-s3QU</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- UTTHAPAN/BHOG/AARTI -->
+  <div class="darshan-section">
+    <div class="darshan-header">
+      <h2 class="darshan-title">५-७. उत्थापन / भोग / संध्या आरती</h2>
+      <p class="darshan-time">अपराह्न से सायंकाल</p>
+    </div>
+    
+    <div class="raag-info">
+      <p class="raag-label">प्रमुख राग</p>
+      <p class="raag-list">राग यमन, राग कन्हरो, राग भीमपलासी, राग सोरठ, राग हमीर, राग पूर्वी</p>
+    </div>
+
+    <ul class="video-list">
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=rf2HEPa-q8E" target="_blank" class="video-link">https://www.youtube.com/watch?v=rf2HEPa-q8E</a>
+      </li>
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=OPdSATKbBnY" target="_blank" class="video-link">https://www.youtube.com/watch?v=OPdSATKbBnY</a>
+      </li>
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=yZ3aYah_v8c" target="_blank" class="video-link">https://www.youtube.com/watch?v=yZ3aYah_v8c</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- SHAYAN -->
+  <div class="darshan-section">
+    <div class="darshan-header">
+      <h2 class="darshan-title">८. शयन दर्शन</h2>
+      <p class="darshan-time">रात्रि (निद्रा से पूर्व)</p>
+    </div>
+    
+    <div class="raag-info">
+      <p class="raag-label">प्रमुख राग</p>
+      <p class="raag-list">राग बिहाग, राग कन्हरो, राग यमन, राग हमीर, राग अड़ाना, राग नायकी</p>
+    </div>
+
+    <ul class="video-list">
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=cVCuWIYbIAo" target="_blank" class="video-link">https://www.youtube.com/watch?v=cVCuWIYbIAo</a>
+        <div class="special-note">केवल शयन आरती के समय या श्री ठाकुर जी के श्री चरणों की इत्र सेवा करते समय गाएं</div>
+      </li>
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=zp76NqKva7U" target="_blank" class="video-link">https://www.youtube.com/watch?v=zp76NqKva7U</a>
+      </li>
+      <li class="video-item">
+        <a href="https://www.youtube.com/watch?v=qYJwGpn0p04" target="_blank" class="video-link">https://www.youtube.com/watch?v=qYJwGpn0p04</a>
+      </li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>यह सूची श्री ठाकुर जी की अष्टयाम सेवा में राग सीखने के लिए संदर्भ के रूप में बनाई गई है।</p>
+    <p style="margin-top: 12px;">प्रत्येक राग को सही प्रहर में, भाव के साथ सुनें और सीखें।</p>
+    <p style="margin-top: 12px;">विशेष नोट वाले कीर्तन केवल निर्दिष्ट समय पर ही गाएं।</p>
+    <p style="margin-top: 20px; color: var(--saffron);">@tilakwithspecs</p>
+    <p class="blessing">राधे राधे 🙏</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
